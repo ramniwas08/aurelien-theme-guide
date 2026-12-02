@@ -2,19 +2,305 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Setup instructions, feature guides, and support for the Aurelien Shopify theme.">
-<title>Aurelien Theme — Merchant Guide & Support</title>
+<meta name="description" content="Get help with the Aurelien Shopify theme: documentation, quick answers and the support request form.">
+<title>Aurelien Theme — Support</title>
 <style>
-:root{color-scheme:light;--ink:#211e1a;--muted:#625d56;--paper:#f7f5f1;--line:#d8d2ca;--accent:#87613d;--dark:#211e1a;font:16px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}a{color:inherit}header{background:var(--dark);color:#fff}.wrap{max-width:1120px;margin:auto;padding:0 28px}.top{height:70px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff2a}.brand{font:28px/1 Georgia,serif;letter-spacing:.06em;text-decoration:none}.top nav{display:flex;gap:26px}.top nav a{font-size:14px;text-decoration:none}.hero{padding:76px 0 68px}.eyebrow{text-transform:uppercase;letter-spacing:.17em;font-size:12px;color:#c9ad8c}.hero h1{font:clamp(42px,7vw,76px)/.98 Georgia,serif;max-width:730px;margin:16px 0}.hero p{max-width:620px;color:#e6dfd7;font-size:18px}.hero a.button{display:inline-block;margin-top:18px;background:#f7f5f1;color:var(--dark);padding:13px 20px;text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:235px 1fr;gap:58px;padding-top:56px;padding-bottom:90px}.side{position:sticky;top:24px;align-self:start;border-top:1px solid var(--line);padding-top:16px}.side a{display:block;padding:7px 0;text-decoration:none;color:var(--muted);font-size:14px}.side a:hover{color:var(--ink)}section{scroll-margin-top:30px;border-bottom:1px solid var(--line);padding:0 0 36px;margin-bottom:40px}h2{font:38px/1.1 Georgia,serif;margin:0 0 18px}h3{font:23px/1.2 Georgia,serif;margin:26px 0 8px}p,li{color:#454039}ul,ol{padding-left:22px}.note{padding:18px 20px;border-left:3px solid var(--accent);background:#eee9e1;color:#413b34}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.step{border:1px solid var(--line);padding:18px}.step strong{display:block;margin-bottom:5px}.form{max-width:720px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}.field.full{grid-column:1/-1}label{font-size:14px;font-weight:650}input,textarea{font:inherit;padding:12px 13px;border:1px solid #aaa197;background:#fff;border-radius:2px;width:100%;color:var(--ink)}input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}textarea{min-height:150px;resize:vertical}button{background:var(--dark);color:#fff;border:0;padding:14px 22px;font:inherit;font-weight:650;cursor:pointer}button:hover{background:var(--accent)}.small{font-size:13px;color:var(--muted)}footer{background:var(--dark);color:#fff;padding:32px 0}footer p{color:#ded8d1;font-size:14px}footer a{color:#fff}@media(max-width:760px){.wrap{padding:0 20px}.top{height:auto;min-height:66px;align-items:flex-start;padding:18px 0;gap:18px;flex-direction:column}.top nav{gap:18px;flex-wrap:wrap}.hero{padding:56px 0}.layout{grid-template-columns:1fr;gap:32px;padding-top:38px}.side{position:static;display:flex;gap:16px;overflow:auto;border-bottom:1px solid var(--line);padding:0 0 10px}.side a{white-space:nowrap}.steps,.form-grid{grid-template-columns:1fr}h2{font-size:34px}}
+:root{
+  color-scheme:light;
+  --ink:#1f1c18;--body:#47413a;--muted:#6f685f;--paper:#f7f4ef;--card:#fffdf9;--line:#e2dbd1;--line-strong:#cfc6ba;
+  --accent:#87613d;--accent-soft:#f1e8dc;--dark:#1f1c18;--dark-2:#2b2722;--ok:#5f7d55;--error:#a4472f;--error-soft:#f8ece7;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgb(31 28 24/.04),0 8px 24px rgb(31 28 24/.06);
+  font:16px/1.7 var(--sans);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+svg{flex:none}
+.skip,.sr-only{position:absolute;left:-999px;width:1px;height:1px;overflow:hidden}.skip:focus{left:8px;top:8px;width:auto;height:auto;background:#fff;padding:8px 12px;z-index:99}
+.wrap{max-width:1160px;margin:auto;padding:0 32px}
+
+.bar{position:sticky;top:0;z-index:50;background:rgb(247 244 239/.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.is-scrolled{border-bottom-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;font:600 22px/1 var(--serif);letter-spacing:.14em}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bar nav{display:flex;gap:22px;margin-left:auto}.bar nav a{font-size:14px;text-decoration:none;color:var(--body)}.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--dark);color:#fff;text-decoration:none;font:600 14px/1.2 var(--sans);border:0;cursor:pointer;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--accent)}.btn--light{background:#fff;color:var(--dark)}.btn--light:hover{background:var(--accent-soft)}
+.btn--ghost{background:transparent;border:1px solid #ffffff40;color:#fff}.btn--ghost:hover{background:#ffffff14}
+
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#4a3a2a 0,transparent 60%),var(--dark);color:#fff;padding:72px 0 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:600;color:#d2b591}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.hero h1{font:500 clamp(42px,6.2vw,76px)/1.02 var(--serif);letter-spacing:-.01em;max-width:820px;margin:18px 0}
+.hero h1 em{color:#d2b591;font-style:italic}
+.hero p.lead{max-width:620px;color:#ddd5cb;font-size:18px;margin:0}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:52px;translate:0 1px}
+.options a,.options div{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;border-radius:var(--radius) var(--radius) 0 0;background:var(--dark-2);border:1px solid #ffffff14;border-bottom:0;text-decoration:none;transition:background .25s,translate .25s}
+.options a:hover{background:#352f29;translate:0 -4px}
+.options .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#d2b591}
+.options strong{font:500 20px/1.2 var(--serif)}.options span{font-size:14px;color:#bdb3a7;line-height:1.5}
+
+main{padding:64px 0 96px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:start}
+.grid>*{min-width:0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+h2{font:500 clamp(30px,3.2vw,40px)/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 12px}
+h3{font:500 21px/1.25 var(--serif);margin:0 0 8px}
+p{color:var(--body)}.intro{font-size:17.5px;margin:0 0 26px}
+
+/* form */
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600;color:var(--ink)}label .opt{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .15s}
+input:hover,textarea:hover{border-color:#b6ab9d}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgb(135 97 61/.18)}
+input::placeholder,textarea::placeholder{color:#a19789}
+textarea{min-height:160px;resize:vertical}
+.field.is-invalid input,.field.is-invalid textarea{border-color:var(--error);box-shadow:0 0 0 3px rgb(164 71 47/.12)}
+.error{display:none;font-size:13px;color:var(--error)}.field.is-invalid .error{display:block}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.counter{align-self:flex-end;font-size:12px;color:var(--muted);margin-top:-2px}
+
+.drop{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border:1.5px dashed var(--line-strong);border-radius:12px;background:#faf7f2;transition:border-color .2s,background .2s;cursor:pointer}
+.drop:hover,.drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--accent)}
+.drop strong{display:block;font-size:15px}.drop span{font-size:13px;color:var(--muted)}
+.drop .file-name{color:var(--ink);font-weight:600;word-break:break-all}
+.drop input:focus-visible+.ico{outline:2px solid var(--accent);outline-offset:3px}
+
+.privacy{display:flex;gap:10px;margin:22px 0;padding:14px 16px;border-radius:12px;background:var(--accent-soft);font-size:13.5px;color:#4d3c2b;line-height:1.55}
+.privacy svg{color:var(--accent);margin-top:2px}
+.submit{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.submit .btn{padding:14px 24px;font-size:15px}
+.submit .btn[disabled]{opacity:.7;cursor:wait}
+.spinner{display:none;width:16px;height:16px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+.is-sending .spinner{display:inline-block}
+@keyframes spin{to{rotate:360deg}}
+.form-alert{display:none;margin-bottom:18px;padding:12px 16px;border-radius:10px;background:var(--error-soft);color:#5a2a1c;font-size:14px}
+.form-alert.is-visible{display:block}
+
+/* aside */
+.aside{display:grid;gap:16px;position:sticky;top:92px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.info ul{margin:10px 0 0;padding:0;list-style:none}
+.info li{display:flex;gap:10px;padding:7px 0;font-size:15px;color:var(--body);border-top:1px solid var(--line)}
+.info li:first-child{border-top:0}
+.info li svg{margin-top:4px}
+.yes svg{color:var(--ok)}.no svg{color:var(--error)}
+.stat{display:flex;align-items:center;gap:14px}
+.stat b{font:500 36px/1 var(--serif);color:var(--accent)}
+.stat p{margin:0;font-size:14.5px}
+
+/* faq */
+.faq{margin-top:72px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s;align-self:start}
+details[open]{border-color:var(--line-strong);box-shadow:var(--shadow)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:16px 20px;font-weight:600;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v8M1 5h8' stroke='%2387613d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat;transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details>div{padding:0 20px 6px}details>div p{margin-top:0;font-size:15px}
+.more{margin-top:22px}.more a{color:var(--accent);font-weight:600}
+
+footer{background:var(--dark);color:#fff;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer p{margin:0;color:#cbc2b7;font-size:14px}footer a{color:#fff}
+
+.lbl-short{display:none}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.aside{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.aside .info:first-child{grid-column:1/-1}}
+@media (max-width:880px){.wrap{padding:0 20px}.bar nav{display:none}.bar .btn{margin-left:auto}.hero{padding-top:52px}.options{grid-template-columns:1fr;gap:10px;margin:36px 0 40px}.options a,.options div{border-radius:var(--radius);border-bottom:1px solid #ffffff14;flex-direction:row;align-items:center;padding:16px}.options a>span:last-child,.options div>span:last-child{display:none}.options strong{font-size:18px}main{padding-top:40px}.faq-grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .brand small,.lbl-long{display:none}.lbl-short{display:inline}.bar .btn{padding:9px 14px}
+  .hero{padding-top:40px}.hero p.lead{font-size:16.5px}.hero .actions .btn{flex:1}
+  h2{font-size:29px}.form-card{padding:20px;border-radius:16px}.form-grid{grid-template-columns:1fr;gap:16px}
+  .aside{grid-template-columns:1fr}.submit .btn{width:100%}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><a class="brand" href="#top">AURELIEN</a><nav aria-label="Main navigation"><a href="#getting-started">Getting started</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#support">Contact support</a></nav></div><div class="hero" id="top"><div class="eyebrow">Merchant guide</div><h1>A considered start for your storefront.</h1><p>Set up Aurelien with your own products, collections, imagery, menus, currency, and policies. The theme is designed to use the data in your Shopify store.</p><a class="button" href="#getting-started">Start setup</a></div></div></header>
-<main class="wrap layout"><nav class="side" aria-label="Guide sections"><a href="#getting-started">Getting started</a><a href="#editor">Theme editor</a><a href="#features">Store features</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav><article>
-<section id="getting-started"><h2>Getting started</h2><p>After installing Aurelien, open <strong>Online Store → Themes → Customize</strong>. Preview the theme before publishing it. Your published store remains unchanged until you publish the theme yourself.</p><div class="steps"><div class="step"><strong>1. Choose your home layout</strong>Open each section in the theme editor to select images, text, buttons, and linked collections.</div><div class="step"><strong>2. Connect your navigation</strong>Select your store's menus in the Header and Footer settings. Add nested menu items to create desktop mega-menu groups.</div><div class="step"><strong>3. Check your catalog</strong>Use products and collections from your own Shopify admin. Confirm images, prices, variant availability, and product descriptions.</div><div class="step"><strong>4. Configure discovery</strong>Use Shopify Search & Discovery to configure product filters and product recommendations. Filter choices depend on the product data in your store.</div></div><p class="note">The theme does not include Aurelien demo products or demo photography in its install package. Your store's content appears after installation.</p></section>
-<section id="editor"><h2>Theme editor</h2><h3>Images and alignment</h3><p>Use the image picker in each section. Where available, use the image-position setting to choose how the subject is framed. Preview desktop and mobile separately because image crops can differ by screen size.</p><h3>Colors, typography, and width</h3><p>Use Theme settings to set your color palette, heading and body fonts, content width, and corner style. Save a duplicate before making code-level changes.</p><h3>Header and footer</h3><p>Choose your own navigation menus, announcement text, localization options, newsletter text, and footer blocks. The footer accordion is available on narrow screens.</p></section>
-<section id="features"><h2>Store features</h2><h3>Products and variants</h3><p>Product images, descriptions, prices, inventory, and variant options are read from your Shopify catalog. A variant's assigned image is shown when that variant is selected.</p><h3>Collections and filters</h3><p>Collection templates include sorting, pagination, and Shopify storefront filters. Enable the filters you need in Shopify Search & Discovery and ensure products have matching option or metafield values.</p><h3>Quick view, cart, and checkout</h3><p>Quick view opens product details without leaving the collection. Shoppers can add available variants to the cart drawer, update quantities, and continue to Shopify checkout. Payment methods and checkout currency are controlled by your store's Shopify settings and Markets configuration.</p><h3>Related products</h3><p>Configure complementary and related products in Shopify Search & Discovery. These recommendations are store data and are not hard-coded into the theme.</p></section>
-<section id="faq"><h2>Frequently asked questions</h2><h3>Why are my collection filters missing?</h3><p>Configure filters in Shopify Search & Discovery and add the corresponding option or metafield data to products.</p><h3>Why does a section look different on mobile?</h3><p>Some sections use separate mobile image and positioning settings. Check the mobile preview in the theme editor and adjust the crop and text placement.</p><h3>How do I change currency?</h3><p>Set up Shopify Markets and enabled currencies in Shopify admin. The theme displays the currency and localization options Shopify makes available to your store.</p><h3>Can I edit theme code?</h3><p>Yes. Duplicate your theme before code edits. Shopify support can help with theme bugs and theme questions, but custom code changes and third-party app behavior may need separate support.</p></section>
-<section id="support"><h2>Contact support</h2><p>Send the theme support team your store URL and a clear description of the issue. An image or document can help us reproduce it.</p><form class="form" action="https://formsubmit.co/ramniwassharan902@gmail.com" method="POST" enctype="multipart/form-data"><input type="hidden" name="_subject" value="Aurelien theme support request"><input type="hidden" name="_autoresponse" value="Thanks for contacting Aurelien theme support. We received your request and will reply within two business days. Please keep this confirmation for your records."><input type="hidden" name="_next" value="https://ramniwas08.github.io/aurelien-theme-guide/thanks.html"><input type="hidden" name="_template" value="table"><div class="form-grid"><div class="field"><label for="first">First name</label><input id="first" name="First name" autocomplete="given-name" required></div><div class="field"><label for="last">Last name</label><input id="last" name="Last name" autocomplete="family-name" required></div><div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required></div><div class="field"><label for="store">Store URL</label><input id="store" type="url" name="Store URL" placeholder="https://your-store.myshopify.com" required></div><div class="field full"><label for="issue">Description of problem</label><textarea id="issue" name="Description of problem" required></textarea></div><div class="field full"><label for="file">Attach an image or file (optional, max 10 MB total)</label><input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip"></div></div><p class="small">Submissions are delivered by FormSubmit. Its documentation states uploaded files are limited to 10 MB total and submission records are retained for 30 days. Do not attach payment details, customer personal information, or passwords. The receipt email is sent to the address you enter.</p><button type="submit">Send support request</button></form><p class="small">You can also email <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a>. Support replies within two business days.</p></section>
-</article></main><footer><div class="wrap"><a class="brand" href="#top">AURELIEN</a><p>Theme support: <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a> · Replies within two business days.</p></div></footer>
-</body></html>
+<a class="skip" href="#support">Skip to the support form</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+</svg>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top">AURELIEN <small>Support</small></a>
+  <nav aria-label="Main navigation"><a href="docs.html">Documentation</a><a href="#faq">Quick answers</a><a href="#support">Support form</a></nav>
+  <a class="btn" href="docs.html"><svg width="16" height="16"><use href="#i-book"/></svg><span class="lbl-long">Read the docs</span><span class="lbl-short">Docs</span></a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Theme support</div>
+  <h1>How can we <em>help you today?</em></h1>
+  <p class="lead">Most setup questions are answered in the documentation. If something still isn't working, send us a request and we'll reply within two business days.</p>
+  <div class="actions">
+    <a class="btn btn--light" href="#support">Open support form <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+    <a class="btn btn--ghost" href="docs.html">Browse documentation</a>
+  </div>
+  <div class="options">
+    <a href="docs.html"><span class="ico"><svg width="20" height="20"><use href="#i-book"/></svg></span><strong>Documentation</strong><span>Step-by-step setup for every setting, section and template.</span></a>
+    <a href="mailto:ramniwassharan902@gmail.com"><span class="ico"><svg width="20" height="20"><use href="#i-mail"/></svg></span><strong>Email support</strong><span>ramniwassharan902@gmail.com</span></a>
+    <div><span class="ico"><svg width="20" height="20"><use href="#i-clock"/></svg></span><strong>Reply in 2 business days</strong><span>Monday to Friday. You get an email receipt right away.</span></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <div class="grid">
+    <section class="form-card" id="support" aria-labelledby="support-title">
+      <div class="kicker">Support request</div>
+      <h2 id="support-title">Contact support</h2>
+      <p class="intro">Tell us your store URL and what's happening. A screenshot helps us reproduce the issue faster.</p>
+      <div class="form-alert" id="form-alert" role="alert"></div>
+      <form id="support-form" action="https://formsubmit.co/ramniwassharan902@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" value="Aurelien theme support request">
+        <input type="hidden" name="_autoresponse" value="Thanks for contacting Aurelien theme support. We received your request and will reply within two business days. Please keep this confirmation for your records.">
+        <input type="hidden" name="_next" value="https://ramniwas08.github.io/aurelien-theme-guide/thanks.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form-grid">
+          <div class="field"><label for="first">First name</label><input id="first" name="First name" autocomplete="given-name" required aria-describedby="first-error"><span class="error" id="first-error">Enter your first name.</span></div>
+          <div class="field"><label for="last">Last name</label><input id="last" name="Last name" autocomplete="family-name" required aria-describedby="last-error"><span class="error" id="last-error">Enter your last name.</span></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" name="email" autocomplete="email" required aria-describedby="email-error"><span class="error" id="email-error">Enter a valid email address.</span></div>
+          <div class="field"><label for="store">Store URL</label><input id="store" type="url" name="Store URL" placeholder="https://your-store.myshopify.com" required aria-describedby="store-error"><span class="error" id="store-error">Enter your store URL, starting with https://</span></div>
+          <div class="field full"><label for="issue">Description of problem</label><textarea id="issue" name="Description of problem" required maxlength="5000" aria-describedby="issue-hint issue-error" placeholder="What did you expect, what happened instead, and on which page?"></textarea><span class="counter" id="issue-hint" aria-live="polite">0 / 5000</span><span class="error" id="issue-error">Describe the problem so we can help.</span></div>
+          <div class="field full">
+            <span id="file-label" style="font-size:14px;font-weight:600">Attachment <span style="font-weight:400;color:var(--muted)">(optional)</span></span>
+            <label class="drop" id="drop" for="file">
+              <input id="file" type="file" name="attachment" accept="image/*,.pdf,.txt,.zip" aria-labelledby="file-label" aria-describedby="file-hint file-error">
+              <span class="ico"><svg width="20" height="20"><use href="#i-upload"/></svg></span>
+              <span><strong id="file-text">Click or drop a file here</strong><span id="file-hint">Image, PDF, TXT or ZIP · max 10 MB</span></span>
+            </label>
+            <span class="error" id="file-error">This file is larger than 10 MB. Choose a smaller file.</span>
+          </div>
+        </div>
+        <div class="privacy"><svg width="18" height="18"><use href="#i-lock"/></svg><span>Submissions are delivered by FormSubmit, which limits uploads to 10 MB and keeps records for 30 days. Please don't include passwords, payment details or customer personal information. A receipt is sent to the email you enter.</span></div>
+        <div class="submit">
+          <button type="submit" class="btn" id="submit-btn"><span class="spinner" aria-hidden="true"></span><span id="submit-label">Send support request</span></button>
+          <p class="hint">Or email <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a></p>
+        </div>
+      </form>
+    </section>
+
+    <aside class="aside" aria-label="Support details">
+      <div class="info"><div class="stat"><b>2</b><p><strong>business days</strong><br>Typical reply time, Monday to Friday.</p></div></div>
+      <div class="info yes"><h3>We can help with</h3><ul>
+        <li><svg width="16" height="16"><use href="#i-check"/></svg>Installing and setting up the theme</li>
+        <li><svg width="16" height="16"><use href="#i-check"/></svg>Theme settings and sections</li>
+        <li><svg width="16" height="16"><use href="#i-check"/></svg>Bugs in the theme</li>
+      </ul></div>
+      <div class="info no"><h3>Outside theme support</h3><ul>
+        <li><svg width="16" height="16"><use href="#i-x"/></svg>Custom code changes</li>
+        <li><svg width="16" height="16"><use href="#i-x"/></svg>Third-party apps</li>
+        <li><svg width="16" height="16"><use href="#i-x"/></svg>Store design services</li>
+      </ul></div>
+    </aside>
+  </div>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="kicker">Before you write</div>
+    <h2 id="faq-title">Quick answers</h2>
+    <div class="faq-grid">
+      <details><summary>Why are my collection filters missing?</summary><div><p>Set up filters in the free Shopify Search &amp; Discovery app and make sure products have matching option or metafield values.</p></div></details>
+      <details><summary>Why does a section look different on mobile?</summary><div><p>Images crop differently on small screens. Use the section's image alignment setting and check the mobile preview in the theme editor.</p></div></details>
+      <details><summary>How do I change the currency?</summary><div><p>Set up Shopify Markets and currencies in Shopify admin. The theme shows the currency and language options Shopify makes available.</p></div></details>
+      <details><summary>Can I edit the theme code?</summary><div><p>Yes. Duplicate the theme first so you have a backup. Custom code changes are outside theme support.</p></div></details>
+      <details><summary>My mega menu doesn't show</summary><div><p>The block's <strong>Top-level menu label</strong> must exactly match a main menu item title. Mega menus show on desktop.</p></div></details>
+      <details><summary>Where do contact form messages go?</summary><div><p>To your store's sender email, set in <strong>Settings › Notifications</strong> in Shopify admin.</p></div></details>
+    </div>
+    <p class="more">More answers in the <a href="docs.html#troubleshooting">documentation's troubleshooting guide</a>.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top" style="color:#fff">AURELIEN</a>
+  <p>Theme support · <a href="docs.html">Documentation</a> · <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a> · Replies within two business days</p>
+</div></footer>
+
+<script>
+(() => {
+  const bar = document.getElementById('bar');
+  addEventListener('scroll', () => bar.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+
+  const form = document.getElementById('support-form');
+  const alertBox = document.getElementById('form-alert');
+  const btn = document.getElementById('submit-btn');
+  const label = document.getElementById('submit-label');
+  const file = document.getElementById('file');
+  const fileText = document.getElementById('file-text');
+  const drop = document.getElementById('drop');
+  const issue = document.getElementById('issue');
+  const counter = document.getElementById('issue-hint');
+  const MAX = 10 * 1024 * 1024;
+
+  const fieldOf = (el) => el.closest('.field');
+  const check = (el) => {
+    let ok = el.checkValidity();
+    if (el.id === 'store' && ok && el.value && !/^https:\/\//i.test(el.value.trim())) ok = false;
+    if (el.id === 'file') ok = !el.files[0] || el.files[0].size <= MAX;
+    fieldOf(el).classList.toggle('is-invalid', !ok);
+    el.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  };
+  form.querySelectorAll('input:not([type=hidden]):not([name=_honey]), textarea').forEach((el) => {
+    el.addEventListener('blur', () => { if (el.value) check(el); });
+    el.addEventListener('input', () => { if (fieldOf(el)?.classList.contains('is-invalid')) check(el); });
+  });
+
+  issue.addEventListener('input', () => { counter.textContent = `${issue.value.length} / 5000`; });
+
+  file.addEventListener('change', () => {
+    const f = file.files[0];
+    fileText.textContent = f ? f.name : 'Click or drop a file here';
+    fileText.classList.toggle('file-name', !!f);
+    check(file);
+  });
+  ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, () => drop.classList.add('is-over')));
+  ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('is-over')));
+
+  // Prefill the store URL with https:// when someone types a bare domain.
+  const store = document.getElementById('store');
+  store.addEventListener('blur', () => {
+    const v = store.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) { store.value = 'https://' + v; check(store); }
+  });
+
+  form.addEventListener('submit', (event) => {
+    const fields = [...form.querySelectorAll('input:not([type=hidden]):not([name=_honey]), textarea')];
+    const invalid = fields.filter((el) => !check(el));
+    if (invalid.length) {
+      event.preventDefault();
+      alertBox.textContent = invalid.length === 1 ? 'Please fix the highlighted field.' : `Please fix the ${invalid.length} highlighted fields.`;
+      alertBox.classList.add('is-visible');
+      invalid[0].focus();
+      return;
+    }
+    alertBox.classList.remove('is-visible');
+    btn.disabled = true;
+    btn.classList.add('is-sending');
+    label.textContent = 'Sending…';
+  });
+  // Re-enable the button if the visitor comes back with the browser's back button.
+  addEventListener('pageshow', () => { btn.disabled = false; btn.classList.remove('is-sending'); label.textContent = 'Send support request'; });
+})();
+</script>
+</body>
+</html>

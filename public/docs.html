@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Documentation for the Aurelien Shopify theme: setup, theme settings, sections, templates and troubleshooting.">
+<title>Aurelien Theme — Documentation</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1f1c18;--body:#47413a;--muted:#6f685f;--paper:#f7f4ef;--card:#fffdf9;--line:#e2dbd1;--line-strong:#cfc6ba;
+  --accent:#87613d;--accent-soft:#f1e8dc;--dark:#1f1c18;--dark-2:#2b2722;--tip:#eef3ec;--tip-line:#5f7d55;--warn:#f8ece7;--warn-line:#a4472f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --radius:14px;--shadow:0 1px 2px rgb(31 28 24/.04),0 8px 24px rgb(31 28 24/.06);
+  font:16px/1.7 var(--sans);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+svg{flex:none}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 12px;z-index:99}.skip:focus{left:8px}
+.wrap{max-width:1240px;margin:auto;padding:0 32px}
+
+/* progress + top bar */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:60;background:transparent}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+.bar{position:sticky;top:0;z-index:50;background:rgb(247 244 239/.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.is-scrolled{border-bottom-color:var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;font:600 22px/1 var(--serif);letter-spacing:.14em}
+.brand small{font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.bar nav{display:flex;gap:22px;margin-left:auto}.bar nav a{font-size:14px;text-decoration:none;color:var(--body)}.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--dark);color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--accent)}.btn--light{background:#fff;color:var(--dark)}.btn--light:hover{background:var(--accent-soft)}
+
+/* hero */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#4a3a2a 0,transparent 60%),var(--dark);color:#fff;padding:72px 0 0;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:600;color:#d2b591}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.hero h1{font:500 clamp(42px,6.2vw,76px)/1.02 var(--serif);letter-spacing:-.01em;max-width:820px;margin:18px 0 18px}
+.hero h1 em{color:#d2b591;font-style:italic}
+.hero p.lead{max-width:620px;color:#ddd5cb;font-size:18px;margin:0}
+.search{position:relative;max-width:620px;margin-top:32px}
+.search input{width:100%;font:inherit;font-size:16px;padding:16px 64px 16px 52px;border-radius:999px;border:1px solid #ffffff2e;background:#ffffff12;color:#fff;transition:background .2s,border-color .2s}
+.search input::placeholder{color:#bdb3a7}.search input:focus{outline:none;background:#ffffff1f;border-color:#d2b591}
+.search svg{position:absolute;left:20px;top:50%;translate:0 -50%;color:#cbbfb1}
+.search kbd{position:absolute;right:18px;top:50%;translate:0 -50%;font:600 12px/1 var(--sans);padding:5px 8px;border:1px solid #ffffff3a;border-radius:6px;color:#cbbfb1}
+.search-status{margin:10px 0 0 20px;font-size:13px;color:#cbbfb1;min-height:20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.meta span{border:1px solid #ffffff2a;padding:5px 12px;border-radius:999px;font-size:13px;color:#ddd5cb}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:52px;translate:0 1px}
+.quick a{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;border-radius:var(--radius) var(--radius) 0 0;background:var(--dark-2);border:1px solid #ffffff14;border-bottom:0;text-decoration:none;transition:background .25s,translate .25s}
+.quick a:hover{background:#352f29;translate:0 -4px}
+.quick .ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#d2b591}
+.quick strong{font:500 20px/1.2 var(--serif)}.quick span{font-size:14px;color:#bdb3a7;line-height:1.5}
+
+/* layout */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;padding-top:56px;padding-bottom:96px}
+.layout>*{min-width:0}body{overflow-x:clip}
+.side{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 112px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.side p{margin:22px 0 6px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.side p:first-child{margin-top:0}
+.side a{position:relative;display:block;padding:6px 12px;margin-left:-12px;border-radius:8px;text-decoration:none;color:var(--body);font-size:14.5px;transition:background .15s,color .15s}
+.side a:hover{background:#efe9e0;color:var(--ink)}
+.side a.is-active{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.side a.is-active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--accent)}
+.side a.is-hidden{display:none}
+
+/* content */
+.doc-section{scroll-margin-top:96px;padding:0 0 48px;margin-bottom:48px;border-bottom:1px solid var(--line)}
+.doc-section:last-child{border-bottom:0}
+.doc-section.is-hidden{display:none}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.kicker b{display:grid;place-items:center;min-width:30px;height:22px;padding:0 6px;border-radius:6px;background:var(--accent-soft);font-size:11px;letter-spacing:.04em}
+h2{font:500 clamp(30px,3.2vw,40px)/1.1 var(--serif);letter-spacing:-.01em;margin:0 0 14px}
+h2 a.anchor{opacity:0;margin-left:10px;font-size:.6em;color:var(--muted);text-decoration:none;transition:opacity .15s}h2:hover a.anchor,h2 a.anchor:focus{opacity:1}
+h3{font:500 23px/1.25 var(--serif);margin:34px 0 10px}
+.intro{font-size:18px;color:var(--body);max-width:760px}
+p,li{color:var(--body)}ul,ol{padding-left:22px}li{margin-bottom:6px}li::marker{color:var(--accent)}
+code{background:#ede6dc;padding:2px 7px;border-radius:5px;font:500 .88em/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.path{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:.92em;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:1px 8px;white-space:nowrap}
+.path i{font-style:normal;color:var(--muted);font-weight:400}
+
+/* numbered steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:20px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 18px 52px;margin:0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--dark);color:#fff;font:600 14px/1 var(--sans)}
+ol.steps>li:not(:last-child)::after{content:"";position:absolute;left:15.5px;top:38px;bottom:2px;width:1px;background:var(--line-strong)}
+ol.steps strong{color:var(--ink)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;margin-bottom:12px}
+.card strong{display:block;font:500 19px/1.25 var(--serif);color:var(--ink);margin-bottom:4px}
+.card p{margin:0;font-size:15px;line-height:1.6}
+
+/* layout thumbnails */
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.thumb{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.thumb figure{margin:0 0 12px;height:92px;border-radius:9px;background:#efe9e0;position:relative;overflow:hidden;display:grid;gap:6px;padding:10px}
+.thumb strong{display:block;font-size:15px;color:var(--ink)}.thumb span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block}
+.blk{background:#d6ccbf;border-radius:4px}.blk.img{background:linear-gradient(135deg,#c4b29d,#a68b6d)}.blk.dark{background:var(--dark)}.blk.line{height:6px;border-radius:3px}
+.t-hero{grid-template-rows:1fr}.t-hero .img{position:absolute;inset:0;border-radius:0}.t-hero .txt{position:absolute;left:12px;bottom:12px;display:grid;gap:5px;width:45%}
+.t-split{grid-template-columns:1fr 1fr;align-items:center}
+.t-strip{align-content:center}.t-strip .img{height:34px}
+.t-center{place-items:center;align-content:center}
+.t-crumb{align-content:start}
+.t-cols{grid-template-columns:repeat(3,1fr);align-content:center}
+.t-cols>div{display:grid;gap:5px}.dot{width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.t-quote{place-items:center;align-content:center;font:italic 34px/1 var(--serif);color:var(--accent)}
+.t-faq{grid-template-columns:1fr 2.4fr}.t-faq>div{display:grid;gap:6px;align-content:start}.t-faq .row{height:14px;border-radius:4px;background:#fff;border:1px solid var(--line)}
+.t-stores{grid-template-columns:1.2fr 1fr}.t-stores .map{background:repeating-linear-gradient(45deg,#e0d6c9 0 6px,#d6cabb 6px 12px);border-radius:6px}
+.t-figures{grid-template-columns:repeat(3,1fr);align-content:center;text-align:center;font:600 22px/1 var(--serif);color:var(--ink)}
+
+/* callouts */
+.callout{display:flex;gap:14px;padding:16px 18px;border-radius:12px;border:1px solid;margin:22px 0;font-size:15.5px}
+.callout svg{margin-top:3px}.callout p{margin:0;color:inherit}.callout strong{display:block;margin-bottom:2px}
+.callout--info{background:var(--accent-soft);border-color:#e2d2bd;color:#4d3c2b}.callout--info svg{color:var(--accent)}
+.callout--tip{background:var(--tip);border-color:#d3e0cf;color:#33432e}.callout--tip svg{color:var(--tip-line)}
+.callout--warn{background:var(--warn);border-color:#ecd2c8;color:#5a2a1c}.callout--warn svg{color:var(--warn-line)}
+
+/* tables */
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;background:#faf7f2}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}td a{color:var(--accent);font-weight:600}
+tbody tr{transition:background .15s}tbody tr:hover{background:#faf6f0}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;transition:border-color .2s,box-shadow .2s}
+details[open]{border-color:var(--line-strong);box-shadow:var(--shadow)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:16px 20px;font-weight:600;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v8M1 5h8' stroke='%2387613d' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/10px no-repeat;transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details>div{padding:0 20px 8px}details>div p{margin-top:0}
+
+/* support cta */
+.cta{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:32px;border-radius:20px;background:radial-gradient(600px 240px at 100% 0,#4a3a2a 0,transparent 70%),var(--dark);color:#fff;margin-top:22px}
+.cta h3{margin:0 0 6px;color:#fff;font-size:26px}.cta p{margin:0;color:#ddd5cb}.cta .actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn--ghost{background:transparent;border:1px solid #ffffff40;color:#fff}.cta .btn--ghost:hover{background:#ffffff14}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.scope div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.scope h4{margin:0 0 8px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}.scope ul{margin:0;padding-left:18px;font-size:15px}
+.scope .yes h4{color:var(--tip-line)}.scope .no h4{color:var(--warn-line)}
+
+.empty{display:none;padding:40px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted)}
+.empty.is-visible{display:block}
+
+.top-btn{position:fixed;right:24px;bottom:24px;z-index:40;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--dark);color:#fff;border:0;cursor:pointer;box-shadow:var(--shadow);opacity:0;translate:0 12px;pointer-events:none;transition:opacity .25s,translate .25s,background .2s}
+.top-btn.is-visible{opacity:1;translate:0 0;pointer-events:auto}.top-btn:hover{background:var(--accent)}
+
+footer{background:var(--dark);color:#fff;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer p{margin:0;color:#cbc2b7;font-size:14px}footer a{color:#fff}
+
+mark{background:#f3dfb8;color:inherit;border-radius:3px;padding:0 2px}
+
+@media (max-width:1060px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick a{border-radius:var(--radius);border-bottom:1px solid #ffffff14}.quick{margin-bottom:40px}.cards,.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){
+  .wrap{padding:0 20px}.bar nav{display:none}.bar .btn{margin-left:auto}
+  .hero{padding-top:52px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}
+  .side{position:sticky;top:68px;z-index:20;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:10px 20px;margin:0 -20px;background:rgb(247 244 239/.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side p{display:none}.side a{flex:none;white-space:nowrap;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px}
+  .side a.is-active::before{display:none}.side a.is-active{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .doc-section{scroll-margin-top:132px}
+  .cta{grid-template-columns:1fr;padding:24px}.scope{grid-template-columns:1fr}
+  td:first-child{white-space:normal}
+}
+.btn{white-space:nowrap}.lbl-short{display:none}
+@media (max-width:560px){
+  .cards,.thumbs{grid-template-columns:1fr}.search kbd{display:none}.brand small{display:none}
+  .lbl-long{display:none}.lbl-short{display:inline}.bar .btn{padding:9px 14px}
+  .hero{padding-top:40px}.hero h1{margin:14px 0}.hero p.lead{font-size:16.5px}
+  .search{margin-top:24px}.search input{padding:14px 18px 14px 48px;font-size:16px}.search svg{left:18px}
+  .quick{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:32px 0 36px}
+  .quick a{padding:16px;gap:8px}.quick a span:not(.ico){display:none}.quick strong{font-size:17px}.quick .ico{width:34px;height:34px}
+  h2{font-size:29px}.intro{font-size:16.5px}
+  ol.steps>li{padding-left:46px}
+  .card,.thumb{padding:16px}
+  .callout{padding:14px;gap:10px;font-size:15px}
+  .cta{padding:22px}.cta .actions{flex-direction:column}.cta .btn{justify-content:center}
+  .top-btn{right:16px;bottom:16px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+@media print{.bar,.side,footer,.skip,.search,.quick,.top-btn,.progress{display:none}.hero{background:none;color:var(--ink);padding:0}.hero p.lead{color:var(--body)}.layout{display:block}details>div{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to documentation</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+</svg>
+
+<header class="bar" id="bar"><div class="wrap">
+  <a class="brand" href="#top">AURELIEN <small>Docs</small></a>
+  <nav aria-label="Main navigation"><a href="#install">Get started</a><a href="#settings">Settings</a><a href="#sections">Sections</a><a href="#templates">Templates</a><a href="#troubleshooting">Help</a></nav>
+  <a class="btn" href="index.html#support"><svg width="16" height="16"><use href="#i-mail"/></svg><span class="lbl-long">Contact support</span><span class="lbl-short">Support</span></a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <div class="eyebrow">Theme documentation</div>
+  <h1>Set up Aurelien, <em>section by section.</em></h1>
+  <p class="lead">Install the theme, adjust its settings and build every page with the theme editor. No code needed.</p>
+  <div class="search" role="search">
+    <svg width="20" height="20"><use href="#i-search"/></svg>
+    <label for="doc-search" class="skip">Search the documentation</label>
+    <input id="doc-search" type="search" placeholder="Search the docs, e.g. mega menu, filters, gift card" autocomplete="off">
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+  <div class="meta"><span>Version 1.0.0</span><span>Online Store 2.0</span><span>Works with Shopify Search &amp; Discovery</span></div>
+  <div class="quick">
+    <a href="#install"><span class="ico"><svg width="20" height="20"><use href="#i-download"/></svg></span><strong>Get started</strong><span>Install, preview and publish in a few minutes.</span></a>
+    <a href="#settings"><span class="ico"><svg width="20" height="20"><use href="#i-sliders"/></svg></span><strong>Theme settings</strong><span>Logo, colors, fonts, layout and cart.</span></a>
+    <a href="#sections"><span class="ico"><svg width="20" height="20"><use href="#i-layers"/></svg></span><strong>Sections</strong><span>Banners, product grids, FAQs and more.</span></a>
+    <a href="#troubleshooting"><span class="ico"><svg width="20" height="20"><use href="#i-help"/></svg></span><strong>Troubleshooting</strong><span>Quick answers to common questions.</span></a>
+  </div>
+</div></div>
+
+<main class="wrap layout">
+<nav class="side" id="side" aria-label="Documentation sections">
+  <p>Start</p><a href="#install">Install and preview</a><a href="#first-steps">First setup checklist</a>
+  <p>Global</p><a href="#settings">Theme settings</a><a href="#header">Header and menus</a><a href="#footer">Footer and newsletter</a>
+  <p>Building pages</p><a href="#sections">Sections overview</a><a href="#banner">Banner</a><a href="#showcase">Products and collections</a><a href="#content">Content</a><a href="#featured-product">Featured product</a><a href="#custom-liquid">Custom Liquid</a>
+  <p>Store pages</p><a href="#product">Product page</a><a href="#collection">Collections and search</a><a href="#cart">Cart</a><a href="#templates">Page templates</a><a href="#blog">Blog and articles</a><a href="#password">Password page</a>
+  <p>Help</p><a href="#troubleshooting">Troubleshooting</a><a href="#updates">Updates and code edits</a><a href="#support-info">Getting support</a>
+</nav>
+
+<article id="content">
+<div class="empty" id="empty">No matching topics. Try another word, or <a href="index.html#support">ask support</a>.</div>
+
+<section class="doc-section" id="install">
+  <div class="kicker"><b>01</b>Start</div>
+  <h2>Install and preview<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Aurelien is added to your theme library first, so you can set it up without changing your live store.</p>
+  <ol class="steps">
+    <li>Add Aurelien to your store from the Shopify Theme Store. It is <strong>not</strong> published automatically.</li>
+    <li>Go to <span class="path">Online Store <i>›</i> Themes</span> and click <strong>Customize</strong> on Aurelien to open the theme editor.</li>
+    <li>Use the page selector at the top of the editor to switch between the home page, product, collection, cart and other templates.</li>
+    <li>Use the device toggle to check both the desktop and mobile layouts.</li>
+    <li>When you are happy, click <strong>Publish</strong>. Your current live theme stays untouched until you do.</li>
+  </ol>
+  <div class="callout callout--info"><svg width="20" height="20"><use href="#i-info"/></svg><p><strong>Your content, not demo content</strong>The install package has no demo products or demo photos. Sections show your own products, collections and images. A neutral placeholder appears until you choose an image.</p></div>
+</section>
+
+<section class="doc-section" id="first-steps">
+  <div class="kicker"><b>02</b>Start</div>
+  <h2>First setup checklist<a class="anchor" href="#first-steps" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Work through these six steps once and the store will be ready to review.</p>
+  <div class="cards">
+    <div class="card"><span class="num">1</span><strong>Brand</strong><p>Upload your logo and favicon in Theme settings › Brand, then set the logo width.</p></div>
+    <div class="card"><span class="num">2</span><strong>Colors and fonts</strong><p>Pick your palette in Colors and your heading and body fonts in Typography.</p></div>
+    <div class="card"><span class="num">3</span><strong>Menus</strong><p>Create menus in <span class="path">Content <i>›</i> Menus</span>, then select them in the Header and Footer.</p></div>
+    <div class="card"><span class="num">4</span><strong>Home page</strong><p>Choose images, headings and collections in each section. Add, remove or reorder sections.</p></div>
+    <div class="card"><span class="num">5</span><strong>Filters</strong><p>Install the free Shopify Search &amp; Discovery app to choose collection and search filters.</p></div>
+    <div class="card"><span class="num">6</span><strong>Pages</strong><p>Create About, Contact and FAQ pages and assign the matching Aurelien template.</p></div>
+  </div>
+</section>
+
+<section class="doc-section" id="settings">
+  <div class="kicker"><b>03</b>Global</div>
+  <h2>Theme settings<a class="anchor" href="#settings" aria-label="Link to this section">#</a></h2>
+  <p class="intro">In the theme editor, click the <strong>gear icon</strong> in the left sidebar. These options apply across the whole store.</p>
+  <div class="table"><table>
+    <thead><tr><th>Group</th><th>Settings</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Brand</td><td>Logo, logo width (60–260 px), favicon</td><td>Use a transparent PNG or SVG. Without a logo, the store name is shown as text.</td></tr>
+      <tr><td>Typography</td><td>Heading font, body font</td><td>Fonts come from the Shopify font library. No extra files needed.</td></tr>
+      <tr><td>Colors</td><td>Background, text, soft background and text, accent, button background and text, dark background and text</td><td>Soft and dark colors are used by sections set to Soft or Dark. Keep strong contrast between each background and its text.</td></tr>
+      <tr><td>Layout</td><td>Page width (1100–1440 px), corner radius (0–16 px), default size guide, product measurements page, measurement illustration</td><td>The size guide is used by the Variant picker block when the block has no page of its own.</td></tr>
+      <tr><td>Cart</td><td>Cart type (Drawer or Page), centered add-to-cart confirmation</td><td>Drawer opens a side cart after adding a product. Page goes to the cart page.</td></tr>
+      <tr><td>Social media</td><td>Instagram, Facebook, Pinterest, TikTok, YouTube</td><td>Paste full profile URLs. An icon appears in the footer for each one.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="doc-section" id="header">
+  <div class="kicker"><b>04</b>Global</div>
+  <h2>Header and menus<a class="anchor" href="#header" aria-label="Link to this section">#</a></h2>
+  <p class="intro">The header sits in the <strong>Header</strong> group at the top of every page in the editor.</p>
+  <h3>Menus</h3>
+  <ul>
+    <li><strong>Menu</strong>: the main navigation. Nested items become dropdowns on desktop and expandable groups on mobile.</li>
+    <li><strong>Top bar menu</strong>: small links above the main navigation on desktop.</li>
+    <li><strong>Mobile quick links</strong>: links at the top of the mobile menu drawer.</li>
+    <li><strong>Customer account menu</strong>: links shown with the account icon when customer accounts are on.</li>
+  </ul>
+  <h3>Announcement bar</h3>
+  <p>Add an <strong>Announcement</strong> block for a short message (for example, a shipping offer) with an optional link. Add several blocks and they rotate automatically.</p>
+  <h3>Mega menu</h3>
+  <ol class="steps">
+    <li>Add a <strong>Mega menu</strong> block to the Header section.</li>
+    <li>In <strong>Top-level menu label</strong>, type the exact title of a top-level item in your main menu, for example <code>Women</code>.</li>
+    <li>Choose up to three menus (each with an optional heading), a portrait image and an optional featured image, label, heading and link.</li>
+    <li>Hover that item on desktop to see the mega menu. On mobile, the same links appear in the menu drawer.</li>
+  </ol>
+  <div class="callout callout--tip"><svg width="20" height="20"><use href="#i-tip"/></svg><p><strong>Always within reach</strong>When shoppers scroll down, the header slides away. When they scroll up, it slides back.</p></div>
+</section>
+
+<section class="doc-section" id="footer">
+  <div class="kicker"><b>05</b>Global</div>
+  <h2>Footer and newsletter<a class="anchor" href="#footer" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li><strong>Newsletter signup</strong>: show or hide it, then set the heading, text and an optional decoration image. Sign-ups are saved under <span class="path">Customers</span> with email marketing consent.</li>
+    <li><strong>About text</strong>: a short description of your brand.</li>
+    <li><strong>Follow on Shop</strong>: shows the Shop follow button when your store meets Shopify's requirements.</li>
+    <li><strong>Payment icons</strong>: the payment methods enabled in your store.</li>
+    <li><strong>Newsletter popup</strong>: optional popup with a delay (in seconds) and an image. Once a visitor closes it, it stays hidden for the rest of that browsing session.</li>
+  </ul>
+  <h3>Footer blocks</h3>
+  <div class="cards">
+    <div class="card"><strong>Menu</strong><p>A heading and one of your menus. On phones, menu columns collapse into an accordion.</p></div>
+    <div class="card"><strong>Text</strong><p>A heading and rich text, for example your contact details.</p></div>
+    <div class="card"><strong>App badges</strong><p>A heading, text and two badge images with links, for example to your mobile app.</p></div>
+  </div>
+  <p>The footer also shows country/region and language selectors when more than one market or language is enabled in Shopify.</p>
+</section>
+
+<section class="doc-section" id="sections">
+  <div class="kicker"><b>06</b>Building pages</div>
+  <h2>Sections overview<a class="anchor" href="#sections" aria-label="Link to this section">#</a></h2>
+  <p class="intro">On any page, click <strong>Add section</strong> in the editor. Drag sections to reorder them, or use the eye icon to hide one.</p>
+  <div class="table"><table>
+    <thead><tr><th>Section</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#banner">Banner</a></td><td>Hero sliders, page headers, promotion strips, image beside text</td></tr>
+      <tr><td><a href="#showcase">Products and collections</a></td><td>Product grids, product tabs, collection cards, shop the look, recommendations</td></tr>
+      <tr><td><a href="#content">Content</a></td><td>Features, quotes, figures, FAQs, store lists and text rows</td></tr>
+      <tr><td><a href="#featured-product">Featured product</a></td><td>One product with buy buttons on any page</td></tr>
+      <tr><td><a href="#custom-liquid">Custom Liquid</a></td><td>Your own Liquid or HTML code</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout callout--info"><svg width="20" height="20"><use href="#i-info"/></svg><p><strong>Apps</strong>App blocks can be added to the Content, Product and Footer sections. App embeds are under <strong>App embeds</strong> in the editor.</p></div>
+</section>
+
+<section class="doc-section" id="banner">
+  <div class="kicker"><b>07</b>Building pages</div>
+  <h2>Banner<a class="anchor" href="#banner" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Add one or more <strong>Slide</strong> blocks. Each has an image, small heading, heading, text, two buttons and image alignment. A slide can also take its image and title from a collection.</p>
+  <div class="thumbs">
+    <div class="thumb"><figure class="t-hero" aria-hidden="true"><div class="blk img"></div><div class="txt"><div class="blk dark line" style="width:80%"></div><div class="blk line" style="width:60%;background:#fff"></div><div class="blk dark" style="width:46%;height:12px"></div></div></figure><strong>Hero slider</strong><span>Full-width slides with controls. Best at the top of the home page.</span></div>
+    <div class="thumb"><figure aria-hidden="true" style="align-content:center;gap:8px"><div class="blk dark line" style="width:55%;height:10px"></div><div class="blk line" style="width:75%"></div><div class="blk line" style="width:40%"></div></figure><strong>Page header</strong><span>A heading area for inner pages.</span></div>
+    <div class="thumb"><figure class="t-split" aria-hidden="true"><div class="blk img" style="height:100%"></div><div style="display:grid;gap:6px"><div class="blk dark line"></div><div class="blk line"></div><div class="blk line" style="width:70%"></div></div></figure><strong>Image beside text</strong><span>Image on one side, text on the other.</span></div>
+    <div class="thumb"><figure class="t-strip" aria-hidden="true"><div class="blk img"></div><div class="blk line" style="width:60%"></div></figure><strong>Promotion strip</strong><span>A short, wide promotional band.</span></div>
+    <div class="thumb"><figure class="t-center" aria-hidden="true"><div class="blk dark line" style="width:60%;height:10px"></div><div class="blk line" style="width:80%"></div><div class="blk dark" style="width:34%;height:12px"></div></figure><strong>Centered</strong><span>Centered text with the image.</span></div>
+    <div class="thumb"><figure class="t-crumb" aria-hidden="true"><div style="display:flex;gap:6px;align-items:center"><div class="blk line" style="width:30px"></div><span style="color:var(--muted);font-size:10px">›</span><div class="blk line" style="width:40px"></div><span style="color:var(--muted);font-size:10px">›</span><div class="blk dark line" style="width:36px"></div></div></figure><strong>Breadcrumbs only</strong><span>Just the page trail.</span></div>
+  </div>
+  <p>Other settings: <strong>Breadcrumbs</strong> (show the page trail), <strong>Search questions</strong> (an FAQ search box, for FAQ pages) and <strong>Colors</strong> (Soft, Dark or Page).</p>
+  <div class="callout callout--tip"><svg width="20" height="20"><use href="#i-tip"/></svg><p><strong>Image tip</strong>Use hero images at least 2000 px wide. Set <strong>Image alignment</strong> to keep the subject in view, then check the mobile preview, which crops differently.</p></div>
+</section>
+
+<section class="doc-section" id="showcase">
+  <div class="kicker"><b>08</b>Building pages</div>
+  <h2>Products and collections<a class="anchor" href="#showcase" aria-label="Link to this section">#</a></h2>
+  <p class="intro">One section for every product or collection display. Choose what to show with the <strong>Show</strong> setting.</p>
+  <div class="table"><table>
+    <thead><tr><th>Show</th><th>What shoppers see</th></tr></thead>
+    <tbody>
+      <tr><td>Products</td><td>Products from a chosen collection, as a grid or a sideways slider (<em>Slide sideways with arrows</em>).</td></tr>
+      <tr><td>Product tabs</td><td>One tab per Collection block. Shoppers switch between collections.</td></tr>
+      <tr><td>Collections</td><td>Collection cards from Collection blocks, with the title below or over the image.</td></tr>
+      <tr><td>Shop the look images</td><td>Lifestyle images linked to collections.</td></tr>
+      <tr><td>Recommendations</td><td>Related or Complementary products. Use it on the product template.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Common settings: heading, text, number of items, desktop columns, heading beside the items, and an optional link with a label such as "View all".</p>
+  <div class="callout callout--info"><svg width="20" height="20"><use href="#i-info"/></svg><p><strong>Complementary products</strong>These appear only after you set them up in the Shopify Search &amp; Discovery app.</p></div>
+</section>
+
+<section class="doc-section" id="content">
+  <div class="kicker"><b>09</b>Building pages</div>
+  <h2>Content<a class="anchor" href="#content" aria-label="Link to this section">#</a></h2>
+  <p class="intro">A flexible section for text-led content. Pick a <strong>Layout</strong>, then add blocks.</p>
+  <div class="thumbs">
+    <div class="thumb"><figure class="t-cols" aria-hidden="true"><div><div class="dot"></div><div class="blk dark line"></div><div class="blk line"></div></div><div><div class="dot"></div><div class="blk dark line"></div><div class="blk line"></div></div><div><div class="dot"></div><div class="blk dark line"></div><div class="blk line"></div></div></figure><strong>Columns</strong><span>Feature blocks in a row. Also available with the icon beside the text, or beside the heading.</span></div>
+    <div class="thumb"><figure class="t-figures" aria-hidden="true"><div>12<div class="blk line" style="margin-top:8px"></div></div><div>48h<div class="blk line" style="margin-top:8px"></div></div><div>4.9<div class="blk line" style="margin-top:8px"></div></div></figure><strong>Figures</strong><span>Feature blocks with large numbers as titles.</span></div>
+    <div class="thumb"><figure class="t-quote" aria-hidden="true">“<div class="blk line" style="width:70%;margin-top:-10px"></div></figure><strong>Quote</strong><span>A large quote from a Text block.</span></div>
+    <div class="thumb"><figure class="t-faq" aria-hidden="true"><div><div class="blk dark line"></div><div class="blk line"></div><div class="blk line"></div></div><div><div class="row"></div><div class="row"></div><div class="row"></div><div class="row"></div></div></figure><strong>Questions with sidebar</strong><span>Category headings and collapsible questions.</span></div>
+    <div class="thumb"><figure class="t-stores" aria-hidden="true"><div style="display:grid;gap:6px;align-content:center"><div class="blk dark line"></div><div class="blk line"></div><div class="blk dark line" style="margin-top:6px"></div><div class="blk line"></div></div><div class="map"></div></figure><strong>Store list with map</strong><span>Store location blocks with address and hours.</span></div>
+    <div class="thumb"><figure class="t-split" aria-hidden="true"><div class="blk img" style="height:100%"></div><div style="display:grid;gap:6px"><div class="blk dark line"></div><div class="blk line"></div><div class="blk line"></div><div class="blk dark" style="width:50%;height:12px"></div></div></figure><strong>Stacked / Image with features</strong><span>Text, button and feature rows beside an image.</span></div>
+  </div>
+  <h3>Build an FAQ page</h3>
+  <ol class="steps">
+    <li>Set the layout to <strong>Questions with sidebar</strong>.</li>
+    <li>Add a <strong>Category heading</strong> block (for example "Shipping"), then <strong>Collapsible row</strong> blocks under it.</li>
+    <li>Repeat for each category. The sidebar lists the categories and jumps to them.</li>
+    <li>Turn on <strong>Search box</strong> so shoppers can filter the questions. Optionally choose a <strong>Contact page for the sidebar</strong>.</li>
+  </ol>
+</section>
+
+<section class="doc-section" id="featured-product">
+  <div class="kicker"><b>10</b>Building pages</div>
+  <h2>Featured product<a class="anchor" href="#featured-product" aria-label="Link to this section">#</a></h2>
+  <p>Add the <strong>Featured product</strong> section to any page and choose a product. It uses the same blocks as the <a href="#product">product page</a>, so shoppers can choose a variant and add to cart without leaving the page.</p>
+</section>
+
+<section class="doc-section" id="custom-liquid">
+  <div class="kicker"><b>11</b>Building pages</div>
+  <h2>Custom Liquid<a class="anchor" href="#custom-liquid" aria-label="Link to this section">#</a></h2>
+  <p>Paste Liquid, HTML or embed code into <strong>Liquid code</strong>. Useful for third-party embeds that don't offer an app block. A <strong>Custom Liquid</strong> block is also available inside the product section.</p>
+  <div class="callout callout--warn"><svg width="20" height="20"><use href="#i-warn"/></svg><p><strong>Test on a copy first</strong>Code you add yourself is outside theme support. Try it on an unpublished duplicate of the theme before going live.</p></div>
+</section>
+
+<section class="doc-section" id="product">
+  <div class="kicker"><b>12</b>Store pages</div>
+  <h2>Product page<a class="anchor" href="#product" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Open a product in the editor (page selector › Products). The product section is built from blocks you can reorder.</p>
+  <div class="table"><table>
+    <thead><tr><th>Block</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Vendor, Title, Price</td><td>Product details from your admin. Sale and unit prices show automatically.</td></tr>
+      <tr><td>Description</td><td>The product description. <em>Show a short summary</em> shortens long text.</td></tr>
+      <tr><td>Variant picker</td><td>Buttons and color swatches for options. The variant's image shows when it is selected. Optional <em>Size guide page</em>.</td></tr>
+      <tr><td>Buy buttons</td><td>Quantity, add to cart and optional accelerated checkout buttons (for example Shop Pay). Also a gift card recipient form option and a <em>Sold out enquiry page</em> link.</td></tr>
+      <tr><td>Pickup availability</td><td>Local pickup stock, when local pickup is enabled in Shopify.</td></tr>
+      <tr><td>Collapsible row / Description tab</td><td>Extra information such as materials, care or shipping. Type the content, or load it from a page.</td></tr>
+      <tr><td>Store promises</td><td>Short notes on shipping, returns and payment.</td></tr>
+      <tr><td>Custom Liquid / App blocks</td><td>Your own code, or blocks from apps such as reviews.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Product media supports images, videos and 3D models. Shoppers can open images in a zoom view.</li>
+    <li>Selling plans (subscriptions) show automatically when the product has them.</li>
+    <li>For gift cards, assign the <code>product.gift-card</code> template so the recipient form is available.</li>
+  </ul>
+</section>
+
+<section class="doc-section" id="collection">
+  <div class="kicker"><b>13</b>Store pages</div>
+  <h2>Collections and search<a class="anchor" href="#collection" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Collection and search results use the <strong>Product list</strong> section.</p>
+  <ul>
+    <li><strong>Products per page</strong> (8–48) and <strong>Columns on desktop</strong> (2–5).</li>
+    <li><strong>Mobile filter drawer side</strong>: on phones and tablets, filters open from the left or right. On desktop they sit in a sidebar.</li>
+    <li>Shoppers can sort, filter, remove active filters one by one, and switch between grid and list view. List view also shows the vendor and a short description.</li>
+    <li><strong>Image for empty results</strong>, <strong>Suggested collections</strong> and <strong>Empty page promise</strong> blocks appear when there are no results.</li>
+  </ul>
+  <h3>Set up filters</h3>
+  <ol class="steps">
+    <li>Install the free <strong>Shopify Search &amp; Discovery</strong> app.</li>
+    <li>Open <span class="path">Search &amp; Discovery <i>›</i> Filters</span> and add filters such as availability, price, product type, vendor, size or color.</li>
+    <li>Make sure products have the matching option values, tags or metafields, then save.</li>
+  </ol>
+  <div class="callout callout--tip"><svg width="20" height="20"><use href="#i-tip"/></svg><p><strong>Color swatches</strong>Color filters show swatches when the color option uses Shopify's category metafields or swatch settings.</p></div>
+</section>
+
+<section class="doc-section" id="cart">
+  <div class="kicker"><b>14</b>Store pages</div>
+  <h2>Cart<a class="anchor" href="#cart" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li>Choose <strong>Drawer</strong> or <strong>Page</strong> in Theme settings › Cart.</li>
+    <li>In the Cart section, turn on the <strong>Order note</strong>, add an <strong>Empty cart image</strong> and set <strong>Free shipping from</strong>.</li>
+    <li>Checkout, taxes, shipping rates and payment methods are controlled by Shopify, not the theme.</li>
+  </ul>
+  <div class="callout callout--warn"><svg width="20" height="20"><use href="#i-warn"/></svg><p><strong>Free shipping message only</strong>The free shipping amount (in your store currency) shows a progress message. It doesn't create free shipping, so add the matching rate in <span class="path">Settings <i>›</i> Shipping and delivery</span>.</p></div>
+</section>
+
+<section class="doc-section" id="templates">
+  <div class="kicker"><b>15</b>Store pages</div>
+  <h2>Page templates<a class="anchor" href="#templates" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Create a page in <span class="path">Online Store <i>›</i> Pages</span>, then choose a template under <strong>Theme template</strong> on the right.</p>
+  <div class="table"><table>
+    <thead><tr><th>Template</th><th>Use for</th></tr></thead>
+    <tbody>
+      <tr><td><code>page</code></td><td>Standard pages with a title and content</td></tr>
+      <tr><td><code>page.about</code></td><td>Brand story with banner and content sections</td></tr>
+      <tr><td><code>page.contact</code></td><td>Contact form, optional phone field, contact subjects, address, opening hours and side menu</td></tr>
+      <tr><td><code>page.faq</code></td><td>Searchable FAQ with categories</td></tr>
+      <tr><td><code>page.gift-cards</code></td><td>Gift card landing page</td></tr>
+      <tr><td><code>page.policy</code></td><td>Long text pages such as terms or shipping information</td></tr>
+      <tr><td><code>page.stores</code></td><td>Store locator with store locations</td></tr>
+      <tr><td><code>product.gift-card</code></td><td>Gift card products, with recipient form</td></tr>
+    </tbody>
+  </table></div>
+  <p>Contact form messages go to your store's sender email (<span class="path">Settings <i>›</i> Notifications</span>). On the contact page, <strong>Contact subjects</strong> takes one subject per line.</p>
+</section>
+
+<section class="doc-section" id="blog">
+  <div class="kicker"><b>16</b>Store pages</div>
+  <h2>Blog and articles<a class="anchor" href="#blog" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li>Create posts in <span class="path">Content <i>›</i> Blog posts</span>. Add a featured image, an excerpt and tags.</li>
+    <li>The blog page shows posts in a grid with tag filters. Articles show the author, date, reading time and related posts.</li>
+    <li>Turn on comments for a blog in Shopify admin if you want shoppers to comment.</li>
+  </ul>
+</section>
+
+<section class="doc-section" id="password">
+  <div class="kicker"><b>17</b>Store pages</div>
+  <h2>Password page<a class="anchor" href="#password" aria-label="Link to this section">#</a></h2>
+  <p>When your store is password protected (<span class="path">Online Store <i>›</i> Preferences</span>), visitors see this page. Set a small heading, heading, text, background image and optional launch date, and add <strong>Promise</strong> blocks. Visitors can sign up for launch updates.</p>
+</section>
+
+<section class="doc-section" id="troubleshooting">
+  <div class="kicker"><b>18</b>Help</div>
+  <h2>Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link to this section">#</a></h2>
+  <details><summary>Filters don't appear on my collection page</summary><div><p>Set up filters in Shopify Search &amp; Discovery and check that products have matching values. Shopify doesn't show filters on collections with more than 5,000 products.</p></div></details>
+  <details><summary>My mega menu doesn't show</summary><div><p>The <strong>Top-level menu label</strong> must match the main menu item title exactly, and at least one menu must be chosen in the block. Mega menus appear on desktop only.</p></div></details>
+  <details><summary>Images look cropped on mobile</summary><div><p>Use the image alignment setting in the section or block, then check the mobile preview. Images with the subject near the center work best.</p></div></details>
+  <details><summary>Complementary products are empty</summary><div><p>Add complementary products for each product in Search &amp; Discovery. Related products are generated by Shopify automatically and need a few products in the store.</p></div></details>
+  <details><summary>The currency or language selector is missing</summary><div><p>Enable more than one market or currency in <span class="path">Settings <i>›</i> Markets</span>, or add languages in <span class="path">Settings <i>›</i> Languages</span>.</p></div></details>
+  <details><summary>Accelerated checkout buttons don't show</summary><div><p>Turn on the option in the Buy buttons block and enable a supported payment method (for example Shop Pay) in <span class="path">Settings <i>›</i> Payments</span>.</p></div></details>
+</section>
+
+<section class="doc-section" id="updates">
+  <div class="kicker"><b>19</b>Help</div>
+  <h2>Updates and code edits<a class="anchor" href="#updates" aria-label="Link to this section">#</a></h2>
+  <ul>
+    <li>When an update is available, Shopify shows it in your theme library. Updating creates a new copy with your settings. Review it before publishing.</li>
+    <li>Before editing code, use <strong>Actions › Duplicate</strong> to keep a backup. Code edits are not carried over when you update.</li>
+    <li>To change or translate storefront text, use <span class="path">Online Store <i>›</i> Themes <i>›</i> … <i>›</i> Edit default theme content</span>.</li>
+  </ul>
+</section>
+
+<section class="doc-section" id="support-info">
+  <div class="kicker"><b>20</b>Help</div>
+  <h2>Getting support<a class="anchor" href="#support-info" aria-label="Link to this section">#</a></h2>
+  <p class="intro">Include your store URL, the page link and a screenshot. We reply within two business days.</p>
+  <div class="scope">
+    <div class="yes"><h4>Included</h4><ul><li>Theme setup questions</li><li>Theme settings and sections</li><li>Bugs in the theme</li></ul></div>
+    <div class="no"><h4>Not included</h4><ul><li>Custom code changes</li><li>Third-party apps</li><li>Store design services</li></ul></div>
+  </div>
+  <div class="cta">
+    <div><h3>Still stuck?</h3><p>Send a request and we'll help you get it sorted.</p></div>
+    <div class="actions"><a class="btn btn--light" href="index.html#support">Open support form</a><a class="btn btn--ghost" href="mailto:ramniwassharan902@gmail.com">Email us</a></div>
+  </div>
+</section>
+
+</article>
+</main>
+
+<button type="button" class="top-btn" id="top-btn" aria-label="Back to top"><svg width="20" height="20"><use href="#i-up"/></svg></button>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top" style="color:#fff">AURELIEN</a>
+  <p>Theme documentation · Version 1.0.0 · <a href="index.html">Support page</a> · <a href="mailto:ramniwassharan902@gmail.com">ramniwassharan902@gmail.com</a></p>
+</div></footer>
+
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('.doc-section')];
+  const links = [...document.querySelectorAll('#side a')];
+  const linkFor = (id) => links.find((a) => a.hash === '#' + id);
+  const bar = document.getElementById('bar');
+  const progress = document.querySelector('.progress span');
+  const topBtn = document.getElementById('top-btn');
+  const side = document.getElementById('side');
+
+  // active section highlight
+  let current = null;
+  const setActive = (id) => {
+    if (id === current) return;
+    current = id;
+    links.forEach((a) => { a.classList.toggle('is-active', a.hash === '#' + id); a.removeAttribute('aria-current'); });
+    const link = linkFor(id);
+    if (link) {
+      link.setAttribute('aria-current', 'true');
+      if (side.scrollWidth > side.clientWidth) side.scrollTo({ left: link.offsetLeft - 20, behavior: 'smooth' });
+    }
+  };
+  const onScroll = () => {
+    const y = window.scrollY;
+    bar.classList.toggle('is-scrolled', y > 8);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+    topBtn.classList.toggle('is-visible', y > 900);
+    const offset = 150;
+    let active = null;
+    for (const s of sections) { if (!s.classList.contains('is-hidden') && s.getBoundingClientRect().top - offset <= 0) active = s.id; }
+    if (active) setActive(active); else if (current !== null) { current = null; links.forEach((a) => a.classList.remove('is-active')); side.scrollTo({ left: 0 }); }
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+  onScroll();
+  topBtn.addEventListener('click', () => { scrollTo({ top: 0 }); document.getElementById('doc-search').focus({ preventScroll: true }); });
+
+  // search
+  const input = document.getElementById('doc-search');
+  const status = document.getElementById('search-status');
+  const empty = document.getElementById('empty');
+  const index = sections.map((s) => ({ s, text: s.textContent.toLowerCase().replace(/\s+/g, ' ') }));
+  let timer;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const q = input.value.trim().toLowerCase();
+      const words = q.split(/\s+/).filter(Boolean);
+      let shown = 0;
+      index.forEach(({ s, text }) => {
+        const match = !words.length || words.every((w) => text.includes(w));
+        s.classList.toggle('is-hidden', !match);
+        linkFor(s.id)?.classList.toggle('is-hidden', !match);
+        if (match) shown++;
+        if (match && words.length) s.querySelectorAll('details').forEach((d) => { if (words.every((w) => d.textContent.toLowerCase().includes(w))) d.open = true; });
+      });
+      empty.classList.toggle('is-visible', shown === 0);
+      status.textContent = words.length ? (shown ? `${shown} topic${shown === 1 ? '' : 's'} match “${input.value.trim()}”` : 'No matching topics') : '';
+      onScroll();
+    }, 120);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { const first = sections.find((s) => !s.classList.contains('is-hidden')); if (first) first.scrollIntoView(); }
+    if (e.key === 'Escape') { input.value = ''; input.dispatchEvent(new Event('input')); }
+  });
+  addEventListener('keydown', (e) => {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); input.focus(); }
+  });
+})();
+</script>
+</body>
+</html>
